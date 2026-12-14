@@ -1,0 +1,11 @@
+﻿grupo_edad,condicion,n,aciertos,pct_aciertos,correcta_p_noq,p_y_q,solo_p,otras
+11-13,abstracta,1,0,0.0,0,1,0,0
+11-13,deontica,1,0,0.0,0,0,0,1
+14-16,abstracta,4,0,0.0,0,1,2,1
+14-16,deontica,4,2,50.0,2,1,0,1
+17-19,abstracta,1,0,0.0,0,0,0,1
+17-19,deontica,1,0,0.0,0,0,1,0
+20 o más,abstracta,15,0,0.0,0,8,3,4
+20 o más,deontica,15,6,40.0,6,4,5,0
+TOTAL,abstracta,21,0,0.0,0,10,5,6
+TOTAL,deontica,21,8,38.1,8,5,6,2

@@ -1,0 +1,31 @@
+TAREA DE WASON - PUESTA EN MARCHA (unos 10 minutos)
+
+ANTES DE ENVIAR EL ENLACE
+- Confirma con tu tutor que acepta la aplicación a distancia (la guía pide entrevista personal dirigida).
+- Pide autorización a las familias de los menores de 18.
+
+INSTALACIÓN (con tu cuenta personal de Google)
+1. Crea una hoja de cálculo nueva en Google Sheets.
+2. Menú Extensiones > Apps Script.
+3. Borra el contenido de Código.gs y pega el de Codigo.gs.
+4. Escribe tu correo en la línea CONTACTO.
+5. Pulsa "+" > HTML, llama al archivo Index (sin .html), borra su contenido y pega el de Index.html.
+6. Guarda. Elige la función "configurar" arriba, pulsa Ejecutar y autoriza los permisos.
+7. Implementar > Nueva implementación > tipo "Aplicación web".
+   Ejecutar como: Yo.  Quién tiene acceso: Cualquier usuario.
+8. Copia la URL que termina en /exec. Ese es el enlace para los participantes.
+
+PRUEBA
+Haz una participación completa desde el móvil y otra desde el ordenador.
+Comprueba las pestañas Respuestas y Resumen.
+Después borra las filas de prueba (deja la cabecera) y borra el contenido de Resumen.
+
+SI CAMBIAS EL CÓDIGO
+Implementar > Gestionar implementaciones > Editar > Versión: Nueva. Así se mantiene el mismo enlace.
+
+CÓMO LEER LOS DATOS
+- Tarjetas: p = E / Automóvil; no_p = D / Bicicleta; q = 4 / 41 años; no_q = 7 / 16 años.
+- acierto = 1 solo si se eligen exactamente p y no-q.
+- "válidos" en Resumen excluye a quien conocía la tarea o tuvo ayuda o interrupciones.
+- Filas con estado "iniciado" son abandonos: no entran en el resumen. Anota cuántos hubo.
+- No compartas la hoja: contiene las respuestas de los participantes.

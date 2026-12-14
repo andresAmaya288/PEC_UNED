@@ -1,0 +1,210 @@
+% =====================================================================
+% Informe de la práctica optativa (PEC 2): Tarea de selección de Wason
+% Psicología del Desarrollo II (UNED) - Formato APA 7
+% Compilar con: pdflatex -> biber -> pdflatex -> pdflatex
+% Necesita el archivo referencias.bib en la misma carpeta.
+% =====================================================================
+\documentclass[stu,12pt,a4paper,floatsintext]{apa7}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber,sortcites=true,sorting=nyt]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{referencias.bib}
+
+\usepackage{booktabs}   % tablas limpias
+\usepackage{graphicx}   % figuras
+\usepackage{pgfplots}   % gráficos
+\pgfplotsset{compat=1.16}
+\usepackage{enumitem}
+
+% ---------------------- Portada (trabajo de estudiante, APA 7) ----------------------
+\title{Razonamiento condicional y contenido de la tarea: la tarea de selección de Wason}
+\shorttitle{TAREA DE SELECCIÓN DE WASON}
+\author{Andrés Amaya Zamudio}
+\affiliation{Facultad de Psicología, Universidad Nacional de Educación a Distancia (UNED)}
+\course{Psicología del Desarrollo II}
+\professor{Centro Asociado de Móstoles}
+\duedate{15 de diciembre de 2026}
+
+% Los trabajos de estudiante no requieren resumen en APA 7; si tu tutor lo pide, añade \abstract{...}
+
+\begin{document}
+\maketitle
+
+% ============================ 1. INTRODUCCIÓN ============================
+% El título de la introducción no se escribe en APA 7: el texto empieza con el título del trabajo.
+% (apa7 ya imprime el título al inicio del texto)
+
+% Qué escribir (borra estas notas al redactar):
+% 1) Contexto: razonamiento deductivo y teoría piagetiana (lógica proposicional en
+%    las operaciones formales; Inhelder y Piaget).
+% 2) Problema: los errores y el efecto del contenido en tareas deductivas.
+% 3) Teorías: lógica mental, modelos mentales, esquemas pragmáticos, contrato social.
+% 4) La tarea de Wason: regla, tarjetas, respuesta lógica (p y no-q), sesgos de
+%    verificación y de emparejamiento, facilitación con contenido deóntico.
+% 5) Cierra con los objetivos (y las hipótesis) del trabajo.
+
+Texto de la introducción. Ejemplo de cita: \textcite{wason1966} propuso la tarea de las cuatro tarjetas
+para estudiar el razonamiento condicional \parencite{evans1993}.
+
+\subsection*{Objetivos e hipótesis}
+% Objetivo de la guía: comprobar la dificultad de la versión abstracta y la mejora con contenido deóntico.
+\begin{itemize}[noitemsep]
+  \item Objetivo 1: \dots
+  \item Hipótesis 1: la proporción de aciertos será mayor en la versión deóntica que en la abstracta.
+  \item Hipótesis 2 (opcional): \dots
+\end{itemize}
+
+% ============================ 2. MÉTODO ============================
+\section{Método}
+
+\subsection{Participantes}
+% N total, edad (rango, media y desviación típica), género, reparto por grupos de edad
+% (11-13, 14-16, 17-19 y, si procede, otros) y por condición. Cómo se reclutaron.
+% Autorización familiar de los menores y consentimiento. Casos excluidos y motivo.
+
+La muestra analizada estuvo formada por $N = 42$ participantes (27 mujeres, 14 hombres y 1 otro), con edades entre 13 y 58 años ($M = 26.48$, $DT = 13.64$; mediana $= 22$). La edad media fue de 25.71 años ($DT = 12.97$) en la condición abstracta y de 27.24 años ($DT = 14.55$) en la deóntica. La Tabla~\ref{tab:muestra} muestra su distribución.
+
+De las 44 participaciones completadas, se excluyeron dos de la condición deóntica para igualar los grupos: una del grupo de 20 años o más, elegida al azar, y la de la única persona menor de 11 años, que no tenía equivalente en la condición abstracta. Se mantuvieron dos participantes que habían marcado que conocían la tarea o que habían tenido interrupciones, porque aclararon después que no había sido así.
+
+\begin{table}[ht]
+\caption{Distribución de los participantes por grupo de edad y condición}
+\label{tab:muestra}
+\begin{tabular}{lccc}
+\toprule
+Grupo de edad & Abstracta & Deóntica & Total \\
+\midrule
+11-13 años   & 1 & 1 & 2 \\
+14-16 años   & 4 & 4 & 8 \\
+17-19 años   & 1 & 1 & 2 \\
+20 años o más & 15 & 15 & 30 \\
+\midrule
+Total        & 21 & 21 & 42 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\small\textit{Nota.} Los tres primeros grupos corresponden a 12, 15 y 18 años $\pm$ 1; el grupo de 20 años o más queda fuera de esas edades.}
+\end{table}
+
+\subsection{Materiales}
+% Versión abstracta: regla "Si en una tarjeta hay una E por una cara, entonces hay un 4 por la otra";
+% tarjetas E, D, 4, 7 (ejemplo A/2).
+% Versión deóntica: regla "Si una persona conduce un automóvil, entonces debe tener más de 18 años";
+% tarjetas Automóvil, Bicicleta, 41 años, 16 años (ejemplo Camión/50 años).
+% Aplicación web: plataforma de recogida, registro de variables, hoja de cálculo.
+
+\subsection{Diseño}
+Diseño intergrupo: cada participante realizó una única condición (abstracta o deóntica), asignada de forma equilibrada dentro de cada grupo de edad. Variable independiente: contenido de la tarea (abstracto o deóntico); variables dependientes: acierto (elegir únicamente $p$ y no-$q$) y tipo de selección.
+
+\subsection{Procedimiento}
+% Aplicación a distancia mediante enlace (justifica la desviación respecto a la entrevista
+% personal dirigida, con el visto bueno del tutor si lo hay). Pasos: consentimiento, datos
+% demográficos, tarjeta de ejemplo, elección, explicación de cada tarjeta antes de la
+% solución, preguntas finales y solución. Duración aproximada.
+
+% ============================ 3. RESULTADOS ============================
+\section{Resultados}
+% Presenta, sin interpretar: acierto (elegir p y no-q) por condición y por grupo de edad;
+% tipos de selección más frecuentes (p y q, solo p, etc.); análisis de las explicaciones.
+% Con muestras pequeñas usa frecuencias y porcentajes; si haces contraste, usa la prueba
+% exacta de Fisher (o $\chi^2$ si los esperados son suficientes) y da el estadístico, gl y $p$.
+
+La Tabla~\ref{tab:aciertos} recoge los aciertos en cada condición. Acertaron 8 de 21 participantes (38.1\%) en la versión deóntica y ninguno de 21 (0\%) en la abstracta, una diferencia significativa según la prueba exacta de Fisher (bilateral, $p = .003$, $\phi = .49$).
+
+\begin{table}[ht]
+\caption{Aciertos por condición y grupo de edad}
+\label{tab:aciertos}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Abstracta} & \multicolumn{2}{c}{Deóntica} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Grupo de edad & $n$ & Aciertos (\%) & $n$ & Aciertos (\%) \\
+\midrule
+11-13 años & 1 & 0 (0.0) & 1 & 0 (0.0) \\
+14-16 años & 4 & 0 (0.0) & 4 & 2 (50.0) \\
+17-19 años & 1 & 0 (0.0) & 1 & 0 (0.0) \\
+20 años o más & 15 & 0 (0.0) & 15 & 6 (40.0) \\
+Total      & 21 & 0 (0.0) & 21 & 8 (38.1) \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\small\textit{Nota.} Se considera acierto elegir únicamente la tarjeta $p$ y la tarjeta no-$q$.}
+\end{table}
+
+\begin{table}[ht]
+\caption{Tipos de selección por condición (frecuencias)}
+\label{tab:tipos}
+\begin{tabular}{lcc}
+\toprule
+Tipo de selección & Abstracta & Deóntica \\
+\midrule
+$p$ y no-$q$ (correcta) & 0 & 8 \\
+$p$ y $q$               & 10 & 5 \\
+Solo $p$                & 5 & 6 \\
+Otras                   & 6 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En cuanto al tipo de selección (Tabla~\ref{tab:tipos} y Figura~\ref{fig:tipos}), en la versión abstracta la respuesta más frecuente fue $p$ y $q$ (47.6\%), seguida de solo $p$ (23.8\%). En la deóntica fue la correcta (38.1\%), seguida de solo $p$ (28.6\%) y de $p$ y $q$ (23.8\%).
+
+\begin{figure}[ht]
+\caption{Tipo de selección según la condición}
+\label{fig:tipos}
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=18pt, width=.95\textwidth, height=6.5cm, ymin=0, ymax=60, ylabel={Participantes (\%)},
+  symbolic x coords={correcta,pq,p,otras}, xtick=data,
+  xticklabels={{$p$ y no-$q$},{$p$ y $q$},{Solo $p$},{Otras}}, enlarge x limits=0.18,
+  legend style={at={(0.5,-0.16)}, anchor=north, legend columns=2, draw=none, /tikz/every even column/.append style={column sep=12pt}},
+  nodes near coords, nodes near coords style={font=\footnotesize, /pgf/number format/.cd, fixed, precision=1}]
+\addplot[fill=black!75] coordinates {(correcta,0) (pq,47.6) (p,23.8) (otras,28.6)};
+\addplot[fill=black!30] coordinates {(correcta,38.1) (pq,23.8) (p,28.6) (otras,9.5)};
+\legend{Abstracta, Deóntica}
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Comparación por edad}
+Dado el reducido tamaño de los grupos de 11-13 y 17-19 años, los participantes de 13 a 19 años se agruparon ($n = 12$; 6 por condición) para compararlos con los de 20 años o más ($n = 30$; 15 por condición). En la versión deóntica acertaron 2 de 6 en el primer grupo (33.3\%) y 6 de 15 en el segundo (40.0\%), sin diferencia significativa (prueba exacta de Fisher, $p = 1.00$). En la abstracta no hubo aciertos en ningún grupo (Figura~\ref{fig:edad}). Estos datos tienen un valor meramente descriptivo, dado el tamaño de los subgrupos.
+
+\begin{figure}[ht]
+\caption{Porcentaje de aciertos por condición y grupo de edad}
+\label{fig:edad}
+\begin{tikzpicture}
+\begin{axis}[ybar, width=.8\textwidth, height=6cm, ymin=0, ymax=60, ylabel={Aciertos (\%)},
+  symbolic x coords={abstracta,deontica}, xtick=data, xticklabels={Abstracta, Deóntica}, enlarge x limits=0.5,
+  bar width=28pt,
+  legend style={at={(0.5,-0.16)}, anchor=north, legend columns=2, draw=none, /tikz/every even column/.append style={column sep=12pt}},
+  nodes near coords, nodes near coords style={font=\footnotesize, /pgf/number format/.cd, fixed, precision=1}]
+\addplot[fill=black!75] coordinates {(abstracta,0) (deontica,33.3)};
+\addplot[fill=black!30] coordinates {(abstracta,0) (deontica,40.0)};
+\legend{13-19 años ($n=6$ por condición), 20 años o más ($n=15$ por condición)}
+\end{axis}
+\end{tikzpicture}
+\end{figure}
+
+% ============================ 4. DISCUSIÓN ============================
+\section{Discusión}
+% 1) Resume el hallazgo principal y si se cumplen las hipótesis.
+% 2) Relaciónalo con la teoría: esquemas pragmáticos \parencite{cheng1985}, contrato social
+%    \parencite{cosmides1989}, sesgos de verificación y emparejamiento \parencite{evans1973},
+%    lógica mental y modelos mentales; resultados con niños \parencite{girotto1989}.
+% 3) Qué dice sobre el desarrollo del razonamiento y la teoría piagetiana.
+% 4) Limitaciones: muestra pequeña, aplicación a distancia sin entrevistador, falta de
+%    control sobre quién participa, grupos desiguales.
+% 5) Líneas futuras.
+
+% ============================ 5. CONCLUSIONES ============================
+\section{Conclusiones y valoración personal}
+% Recapitulación breve, interés formativo de la tarea, dificultades encontradas y cómo se
+% resolvieron, y valoración del propio desempeño (lo pide la guía).
+
+% ============================ REFERENCIAS ============================
+\printbibliography
+
+% Anexos opcionales: protocolo, capturas de la web, tablas de datos.
+% \appendix
+% \section{Capturas de la aplicación}
+
+\end{document}

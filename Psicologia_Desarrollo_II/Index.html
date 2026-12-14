@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5f4;color:#1c2421;line-height:1.5}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+  section{display:none;background:#fff;border:1px solid #dde3e0;border-radius:12px;padding:22px}
+  section.activa{display:block}
+  h1{font-size:1.35rem;margin:0 0 12px}
+  label{display:block;margin:12px 0}
+  input[type=number],select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #b9c4bf;border-radius:8px;margin-top:4px;background:#fff;color:inherit}
+  input[type=checkbox]{margin-right:8px;transform:scale(1.2)}
+  button.principal{font:inherit;font-weight:600;background:#00594e;color:#fff;border:0;border-radius:8px;padding:12px 22px;margin-top:16px;cursor:pointer}
+  button.principal:disabled{opacity:.4;cursor:default}
+  .regla{background:#eaf3f0;border-left:4px solid #00594e;padding:12px 14px;font-weight:600;border-radius:0 8px 8px 0}
+  .tarjetas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  @media (max-width:480px){.tarjetas{grid-template-columns:repeat(2,1fr)}}
+  .tarjeta{font:inherit;font-size:1.05rem;font-weight:700;min-height:120px;border:2px solid #9aa8a2;border-radius:10px;background:#fff;color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px}
+  .tarjeta .grande{font-size:2.4rem;line-height:1.2}
+  .tarjeta[aria-pressed=true]{border-color:#00594e;background:#d8ebe5;box-shadow:0 0 0 2px #00594e}
+  .tarjeta.girada{background:#fff6df;border-color:#b8860b}
+  .muestra{width:130px;margin:14px 0}
+  .aviso{color:#a4262c;min-height:1.5em;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <section id="s-info" class="activa">
+    <h1>Estudio de razonamiento</h1>
+    <p>Esta actividad forma parte de una práctica de Psicología del Desarrollo II (Grado en Psicología, UNED). Dura unos 5 minutos.</p>
+    <p>No es un examen ni mide tu inteligencia. Participar es voluntario y puedes dejarlo cuando quieras cerrando la página.</p>
+    <p>No pedimos nombre ni correo. Se guardan la edad, el género, el tipo de dispositivo, las respuestas y el tiempo empleado, asociados a un código, solo para esta práctica académica. Por favor, no escribas datos personales en las respuestas.</p>
+    <p>Dudas o retirada de tus datos (indica tu código): <strong><?= contacto ?></strong></p>
+    <label><input type="checkbox" id="consiento">He leído la información y quiero participar.</label>
+    <button class="principal" id="b-info" disabled>Continuar</button>
+  </section>
+
+  <section id="s-datos">
+    <h1>Sobre ti</h1>
+    <label>Edad (años cumplidos)<input type="number" id="edad" min="6" max="99" inputmode="numeric"></label>
+    <label>Género
+      <select id="genero"><option value="">Elige una opción</option><option>Mujer</option><option>Hombre</option><option>Otro</option><option>Prefiero no decirlo</option></select>
+    </label>
+    <label id="l-menor" hidden><input type="checkbox" id="autorizacion">Soy menor de 18 años y mi padre, madre o tutor ha leído la información y me autoriza a participar.</label>
+    <button class="principal" id="b-datos">Continuar</button>
+    <p class="aviso" id="a-datos" role="alert"></p>
+  </section>
+
+  <section id="s-ejemplo">
+    <h1>Antes de empezar</h1>
+    <p>Tu código es <strong id="codigo"></strong>. Anótalo por si quieres retirar tus datos.</p>
+    <p id="explica"></p>
+    <p>Esta es una tarjeta de ejemplo. Tócala para ver sus dos caras.</p>
+    <button class="tarjeta muestra" id="ejemplo"></button>
+    <button class="principal" id="b-ejemplo" disabled>Empezar</button>
+  </section>
+
+  <section id="s-tarea">
+    <h1>La tarea</h1>
+    <p class="regla" id="regla"></p>
+    <p>Toca la tarjeta o tarjetas que <strong>necesitarías levantar</strong> para comprobar si esta regla se cumple. Todavía no se girarán.</p>
+    <div class="tarjetas" id="mesa"></div>
+    <button class="principal" id="b-tarea" disabled>Confirmar mi elección</button>
+  </section>
+
+  <section id="s-explica">
+    <h1>Explica tu decisión</h1>
+    <p class="regla" id="regla2"></p>
+    <p>Para cada tarjeta, explica en pocas palabras por qué la levantarías o no, pensando en lo que podría haber en la otra cara.</p>
+    <div id="campos"></div>
+    <label>¿Conocías ya esta tarea?<select id="conocia"><option value="">Elige</option><option value="no">No</option><option value="sí">Sí</option></select></label>
+    <label>¿Te ha ayudado alguien o te han interrumpido?<select id="ayuda"><option value="">Elige</option><option value="no">No</option><option value="sí">Sí</option></select></label>
+    <label>Comentario (opcional)<textarea id="comentario" rows="2" maxlength="500"></textarea></label>
+    <button class="principal" id="b-explica">Enviar y ver la solución</button>
+    <p class="aviso" id="a-explica" role="alert"></p>
+  </section>
+
+  <section id="s-solucion">
+    <h1>Solución</h1>
+    <p id="resultado"></p>
+    <p class="regla" id="regla3"></p>
+    <p>Toca las tarjetas para ver la otra cara.</p>
+    <div class="tarjetas" id="mesa2"></div>
+    <p id="porque"></p>
+    <p>Gracias por participar. Tus respuestas ya están guardadas. Por favor, no comentes la solución con quien aún no lo haya hecho.</p>
+  </section>
+</main>
+
+<script>
+const TEXTOS = {
+  abstracta: {
+    regla: 'Si en una tarjeta hay una E por una cara, entonces hay un 4 por la otra.',
+    explica: 'Vas a ver unas tarjetas. Cada una tiene una letra por una cara y un número por la otra.',
+    ejemplo: ['A', '2'],
+    porque: 'Hay que levantar la E y el 7. La regla solo se incumple si una tarjeta tiene una E y no tiene un 4: la E podría esconder otro número y el 7 podría esconder una E. La D no importa, y el 4 tampoco, porque la regla no dice que detrás de un 4 deba haber una E.'
+  },
+  deontica: {
+    regla: 'Si una persona conduce un automóvil, entonces debe tener más de 18 años.',
+    explica: 'Vas a ver unas tarjetas. Cada una representa a una persona: por una cara está el vehículo que conduce y por la otra su edad.',
+    ejemplo: ['Camión', '50 años'],
+    porque: 'Hay que levantar «Automóvil» y «16 años». La regla solo se incumple si alguien que no supera los 18 conduce un automóvil. Quien va en bicicleta puede tener cualquier edad, y una persona de 41 años puede conducir lo que quiera.'
+  }
+};
+const ICONOS = { 'Automóvil': '🚗', 'Bicicleta': '🚲', 'Camión': '🚚' };
+const $ = id => document.getElementById(id);
+let estado = {}, seleccion = [false, false, false, false], tInicio = 0, tTarea = 0;
+
+function ir(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('activa', s.id === id));
+  window.scrollTo(0, 0);
+}
+function pintar(el, texto) {
+  el.textContent = '';
+  const s = document.createElement('span');
+  if (ICONOS[texto]) {
+    s.className = 'grande'; s.textContent = ICONOS[texto];
+    el.append(s, document.createTextNode(texto));
+  } else {
+    s.className = texto.length === 1 ? 'grande' : ''; s.textContent = texto;
+    el.append(s);
+  }
+}
+function llamar(funcion, datos, boton, aviso, bien) {
+  boton.disabled = true; aviso.textContent = 'Guardando…';
+  google.script.run
+    .withSuccessHandler(r => { aviso.textContent = ''; bien(r); })
+    .withFailureHandler(() => { boton.disabled = false; aviso.textContent = 'No se ha podido guardar. Revisa la conexión e inténtalo de nuevo.'; })
+    [funcion](datos);
+}
+
+$('consiento').onchange = e => $('b-info').disabled = !e.target.checked;
+$('b-info').onclick = () => ir('s-datos');
+$('edad').oninput = () => { const e = Number($('edad').value); $('l-menor').hidden = !(e >= 6 && e < 18); };
+
+$('b-datos').onclick = () => {
+  const edad = Number($('edad').value), genero = $('genero').value, aviso = $('a-datos');
+  if (!Number.isInteger(edad) || edad < 6 || edad > 99) return aviso.textContent = 'Escribe tu edad en años.';
+  if (!genero) return aviso.textContent = 'Elige una opción de género.';
+  if (edad < 18 && !$('autorizacion').checked) return aviso.textContent = 'Necesitas la autorización de tu familia para participar.';
+  const datos = { edad, genero, consentimiento: $('consiento').checked, autorizacion: $('autorizacion').checked,
+    dispositivo: window.matchMedia('(max-width: 600px)').matches ? 'móvil' : 'ordenador/tableta' };
+  llamar('iniciar', datos, $('b-datos'), aviso, r => {
+    estado = r;
+    const t = TEXTOS[r.condicion];
+    $('codigo').textContent = r.codigo;
+    $('explica').textContent = t.explica;
+    ['regla', 'regla2', 'regla3'].forEach(id => $(id).textContent = t.regla);
+    let cara = 0;
+    pintar($('ejemplo'), t.ejemplo[0]);
+    $('ejemplo').onclick = () => {
+      cara = 1 - cara; pintar($('ejemplo'), t.ejemplo[cara]);
+      $('ejemplo').classList.toggle('girada', cara === 1);
+      $('b-ejemplo').disabled = false;
+    };
+    tInicio = Date.now();
+    ir('s-ejemplo');
+  });
+};
+
+$('b-ejemplo').onclick = () => {
+  estado.visibles.forEach((texto, i) => {
+    const b = document.createElement('button');
+    b.className = 'tarjeta'; b.setAttribute('aria-pressed', 'false'); pintar(b, texto);
+    b.onclick = () => {
+      seleccion[i] = !seleccion[i];
+      b.setAttribute('aria-pressed', String(seleccion[i]));
+      $('b-tarea').disabled = !seleccion.includes(true);
+    };
+    $('mesa').append(b);
+  });
+  tTarea = Date.now();
+  ir('s-tarea');
+};
+
+$('b-tarea').onclick = () => {
+  estado.segSeleccion = (Date.now() - tTarea) / 1000;
+  estado.visibles.forEach((texto, i) => {
+    const l = document.createElement('label'), a = document.createElement('textarea');
+    l.textContent = texto + (seleccion[i] ? ' (la has elegido)' : ' (no la has elegido)');
+    a.rows = 2; a.maxLength = 500; a.className = 'just';
+    l.append(a); $('campos').append(l);
+  });
+  ir('s-explica');
+};
+
+$('b-explica').onclick = () => {
+  const justificaciones = [...document.querySelectorAll('.just')].map(a => a.value.trim());
+  const aviso = $('a-explica');
+  if (justificaciones.some(j => !j)) return aviso.textContent = 'Falta la explicación de alguna tarjeta.';
+  if (!$('conocia').value || !$('ayuda').value) return aviso.textContent = 'Responde las dos preguntas finales.';
+  const datos = { token: estado.token, seleccion, justificaciones, conocia: $('conocia').value,
+    ayuda: $('ayuda').value, comentario: $('comentario').value,
+    segSeleccion: estado.segSeleccion, segTotal: (Date.now() - tInicio) / 1000 };
+  llamar('enviar', datos, $('b-explica'), aviso, r => {
+    $('resultado').textContent = r.acierto ? 'Tu elección ha sido correcta.' : 'La elección correcta era distinta de la tuya. Le pasa a la mayoría en algunas versiones de esta tarea.';
+    $('porque').textContent = TEXTOS[estado.condicion].porque;
+    estado.visibles.forEach((texto, i) => {
+      const b = document.createElement('button');
+      let girada = false;
+      b.className = 'tarjeta'; pintar(b, texto);
+      b.onclick = () => { girada = !girada; pintar(b, girada ? r.ocultas[i] : texto); b.classList.toggle('girada', girada); };
+      $('mesa2').append(b);
+    });
+    ir('s-solucion');
+  });
+};
+</script>
+</body>
+</html>
